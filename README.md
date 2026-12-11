@@ -2,7 +2,8 @@
 
 The agent kit is what you install in Claude Code to work the issues in Agentic Studio the way we do. It decides how
 much model and effort an issue needs, builds it test-first in its own git worktree, checks the work before it says
-done, and blocks destructive git commands. This repo holds the agent kit and its marketplace.
+done, and blocks destructive git commands. It can also turn your own Claude Code year into a recap page. This repo
+holds the agent kit and its marketplace.
 
 ## Install
 
@@ -34,6 +35,9 @@ does not apply to it.
 - `quick-fix`, `feature-dev` and `feature-dev-secure` agents: worktree, change, checks, a pull request linked to the
   issue. Each may use only file, shell and skill tools and the `agentic-studio` MCP tools it needs.
 - `tdd` and `verify-before-done` skills.
+- `claude-code-wrapped` skill: an animated year recap of your own Claude Code use, read from `~/.claude` on your
+  machine. Ask for your Claude Code Wrapped. It needs `python3`, and nothing leaves your machine unless you publish the
+  page.
 - A git guardrail hook. It blocks force pushes, pushes to or from the default branch, deleting branches, refs, reflogs
   or stashes, `reset --hard`, `clean -f`, discarding the whole tree, and skipping the repo's hooks. It reads the command
   the way the shell does, so text that only mentions git passes. A command it cannot read is blocked.

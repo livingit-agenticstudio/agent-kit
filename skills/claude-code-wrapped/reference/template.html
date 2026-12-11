@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Wrapped 2026</title>
+<meta name="claude:search" content="A Spotify Wrapped style recap of a year of Claude Code, 2026. You scroll through bold full-screen slides with animated numbers and charts: sessions, tokens, busiest day, hours, projects, models, tools and a personality type. Also called a year in review or Wrapped.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Palette: ink, paper + five loud slide colors. Layout: full-height snap slides, one idea per slide, huge numerals. */
+:root{
+  --ink:#12081f; --paper:#fff6e8;
+  --violet:#5b2bff; --coral:#e8431f; --mint:#19d6a0; --sun:#ffd028; --pink:#ff86c8; --cobalt:#1738ff;
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:18px;line-height:1.45;overflow:hidden}
+.deck{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior:contain}
+.slide{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:64px max(20px,6vw) 72px;overflow:hidden;background:var(--bg);color:var(--fg)}
+.slide>*{position:relative;z-index:2;max-width:980px;width:100%;margin-inline:auto}
+.c-violet{--bg:var(--violet);--fg:var(--paper);--hi:var(--sun)}
+.c-coral{--bg:var(--coral);--fg:var(--ink);--hi:var(--paper)}
+.c-mint{--bg:var(--mint);--fg:var(--ink);--hi:var(--violet)}
+.c-sun{--bg:var(--sun);--fg:var(--ink);--hi:var(--violet)}
+.c-pink{--bg:var(--pink);--fg:var(--ink);--hi:var(--cobalt)}
+.c-cobalt{--bg:var(--cobalt);--fg:var(--paper);--hi:var(--mint)}
+.c-ink{--bg:var(--ink);--fg:var(--paper);--hi:var(--pink)}
+
+/* drifting blobs */
+.blob{position:absolute;z-index:1;border-radius:50%;filter:blur(2px);opacity:.28;background:var(--hi);animation:drift 14s ease-in-out infinite alternate;pointer-events:none;max-width:none!important;width:auto!important;margin:0!important}
+.blob.a{width:46vmax!important;height:46vmax;right:-14vmax;top:-18vmax}
+.blob.b{width:30vmax!important;height:30vmax;left:-12vmax;bottom:-14vmax;animation-duration:18s;opacity:.18}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-5vmax,4vmax) scale(1.12)}}
+
+.eyebrow{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+h1,h2{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(3rem,11vw,8rem)}
+h2{font-size:clamp(2rem,6vw,4rem)}
+.big{font-family:var(--display);font-weight:800;line-height:.88;letter-spacing:-.04em;font-size:clamp(4.5rem,21vw,14rem);font-variant-numeric:tabular-nums;color:var(--hi)}
+.big small{font-size:.32em;letter-spacing:0;margin-left:.1em;color:var(--fg)}
+.lede{font-size:clamp(1.05rem,2.4vw,1.4rem);max-width:34ch;font-weight:500}
+.note{font-size:.82rem;opacity:.75;max-width:52ch}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.chip{border:2px solid currentColor;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem}
+.chip b{color:var(--hi)}
+
+/* reveal: elements are visible at rest; animation only runs when slide gets .in */
+.in .r{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.98)}}
+.first .r{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*140ms)}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:clamp(4px,1vw,10px);height:clamp(170px,32vh,300px);padding-top:6px}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:.7rem;font-weight:700}
+.bar i{display:block;width:100%;height:var(--h);background:var(--fg);border-radius:8px 8px 3px 3px;transform-origin:bottom}
+.bar.top i{background:var(--hi)}
+.in .bar i{animation:grow 1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*50ms + 200ms)}
+@keyframes grow{from{transform:scaleY(0)}}
+.bar span{opacity:.85;white-space:nowrap}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums}
+.hbars{display:grid;gap:12px}
+.hb{display:grid;grid-template-columns:minmax(90px,200px) 1fr auto;align-items:center;gap:12px;font-weight:700}
+.hb .nm{overflow-wrap:anywhere;line-height:1.1}
+.hb .tr{height:34px;background:rgba(0,0,0,.18);border-radius:999px;overflow:hidden}
+.hb .tr i{display:block;height:100%;width:var(--w);background:var(--fg);border-radius:999px;transform-origin:left}
+.hb:first-child .tr i{background:var(--hi)}
+.in .hb .tr i{animation:growx 1.1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*110ms + 250ms)}
+@keyframes growx{from{transform:scaleX(0)}}
+.hb .v{font-variant-numeric:tabular-nums}
+.c-violet .hb .tr,.c-cobalt .hb .tr,.c-ink .hb .tr{background:rgba(255,255,255,.14)}
+
+/* rank list */
+.rank{display:grid;gap:10px;counter-reset:r}
+.rank li{list-style:none;display:flex;align-items:baseline;gap:14px;font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,4.4vw,2.6rem);line-height:1.05;border-bottom:2px solid rgba(0,0,0,.18);padding-bottom:8px}
+.c-violet .rank li,.c-cobalt .rank li{border-color:rgba(255,255,255,.25)}
+.rank li::before{counter-increment:r;content:counter(r);font-size:.55em;opacity:.6;min-width:1.2em}
+.rank li span{margin-left:auto;font-family:var(--body);font-size:.5em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--hi)}
+
+/* sticker */
+.sticker{position:absolute!important;z-index:3;right:max(16px,5vw);top:72px;max-width:none!important;width:auto!important;margin:0!important;background:var(--hi);color:var(--ink);font-family:var(--display);font-weight:800;border-radius:50%;width:132px!important;height:132px;display:grid;place-items:center;text-align:center;line-height:1;font-size:1.05rem;padding:12px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.persona{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,12vw,8.5rem);line-height:.88;letter-spacing:-.03em;color:var(--hi)}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.trait{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);border-radius:22px;padding:16px 18px}
+.trait b{display:block;font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--ink);color:var(--paper);border-radius:22px;padding:16px 18px}
+.tile b{display:block;font-family:var(--display);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1;color:var(--sun);font-variant-numeric:tabular-nums}
+.tile:nth-child(3n+2) b{color:var(--mint)}
+.tile:nth-child(3n) b{color:var(--pink)}
+.tile span{font-size:.85rem;opacity:.85}
+.pipe{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-weight:700}
+.pipe span{background:rgba(0,0,0,.2);border-radius:999px;padding:6px 14px}
+
+/* chrome */
+.progress{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--sun);z-index:50}
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:50}
+.dots button{width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;mix-blend-mode:difference;opacity:.7}
+.dots button[aria-current=true]{background:#fff;opacity:1}
+.dots button:focus-visible,.cta:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.cue{position:absolute!important;bottom:22px;left:50%;transform:translateX(-50%);width:auto!important;margin:0!important;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;animation:bob 1.8s ease-in-out infinite;opacity:.8}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+@media (max-width:640px){
+  body{font-size:16px}.dots{right:5px;gap:6px}.dots button{width:8px;height:8px}
+  .hb{grid-template-columns:1fr auto;grid-template-areas:"n v" "t t"}.hb .nm{grid-area:n}.hb .v{grid-area:v}.hb .tr{grid-area:t;height:26px}
+  .sticker{width:96px!important;height:96px;font-size:.8rem;top:56px}
+  .bar span{font-size:.7rem}.bar{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}.deck{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<!-- Sample data only. Every number, label and name below is invented: replace all of it from wrapped-stats.json. -->
+<div class="progress" id="progress"></div>
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide c-violet first" data-name="Start">
+  <div class="blob a"></div><div class="blob b"></div>
+  <div class="sticker">2026<br>year in<br>review</div>
+  <p class="eyebrow r" style="--i:0">Spotify has its artists. You have Claude.</p>
+  <h1 class="r" style="--i:1">Your year with Claude Code</h1>
+  <p class="lede r" style="--i:2">From your first session on 8 January to today, 9 December. Scroll to see how it went.</p>
+  <div class="row r" style="--i:3"><span class="chip">8 Jan <b>→</b> 9 Dec</span><span class="chip">Built from your real data</span></div>
+  <div class="cue">Scroll ↓</div>
+</section>
+
+<!-- 2 -->
+<section class="slide c-coral" data-name="Sessions">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">You showed up</p>
+  <div class="big r" style="--i:1"><span data-count="1312">1,312</span></div>
+  <h2 class="r" style="--i:2">sessions with Claude.</h2>
+  <p class="lede r" style="--i:3">Spread over <b>171 active days</b>. That came to about <b>148,000 tool calls</b> and around <b>286,000 messages</b> back and forth.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide c-ink" data-name="Tokens">
+  <div class="blob a"></div><div class="blob b"></div>
+  <p class="eyebrow r" style="--i:0">Claude wrote for you</p>
+  <div class="big r" style="--i:1"><span data-count="184">184</span><small>million tokens</small></div>
+  <p class="lede r" style="--i:2">That is roughly <b>1,840 novels</b> of 100,000 tokens each.</p>
+  <p class="note r" style="--i:3">In all, Claude processed about 52 billion tokens for you. 98 percent of them were cached context that did not have to be read from scratch.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide c-sun" data-name="Months">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">The year in sessions</p>
+  <h2 class="r" style="--i:1">November took over.</h2>
+  <p class="lede r" style="--i:2">246 sessions in one month, half again as many as your previous best.</p>
+  <div class="bars r" style="--i:3" role="img" aria-label="Sessions per month: Jan 64, Feb 152, Mar 41, Apr 98, May 71, Jun 88, Jul 52, Aug 109, Sep 160, Oct 131, Nov 246, Dec 100">
+    <div class="bar" style="--h:26%;--n:0"><em>64</em><i></i><span>Jan</span></div>
+    <div class="bar" style="--h:62%;--n:1"><em>152</em><i></i><span>Feb</span></div>
+    <div class="bar" style="--h:17%;--n:2"><em>41</em><i></i><span>Mar</span></div>
+    <div class="bar" style="--h:40%;--n:3"><em>98</em><i></i><span>Apr</span></div>
+    <div class="bar" style="--h:29%;--n:4"><em>71</em><i></i><span>May</span></div>
+    <div class="bar" style="--h:36%;--n:5"><em>88</em><i></i><span>Jun</span></div>
+    <div class="bar" style="--h:21%;--n:6"><em>52</em><i></i><span>Jul</span></div>
+    <div class="bar" style="--h:44%;--n:7"><em>109</em><i></i><span>Aug</span></div>
+    <div class="bar" style="--h:65%;--n:8"><em>160</em><i></i><span>Sep</span></div>
+    <div class="bar" style="--h:53%;--n:9"><em>131</em><i></i><span>Oct</span></div>
+    <div class="bar top" style="--h:100%;--n:10"><em>246</em><i></i><span>Nov</span></div>
+    <div class="bar" style="--h:41%;--n:11"><em>100</em><i></i><span>Dec</span></div>
+  </div>
+  <p class="note r" style="--i:4">October is missing 13 to 19 October, and December is not over yet.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide c-pink" data-name="Busiest day">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">Your heaviest day</p>
+  <h2 class="r" style="--i:1">17 September.</h2>
+  <div class="big r" style="--i:2"><span data-count="6480">6,480</span><small>tool calls</small></div>
+  <div class="row r" style="--i:3"><span class="chip"><b>9</b> sessions</span><span class="chip"><b>2,910</b> messages</span><span class="chip">a Thursday</span></div>
+  <p class="lede r" style="--i:4">That is one tool call every 13 seconds, around the clock. The most sessions in one day came on 18 November: 41 of them.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide c-mint" data-name="Streak">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">Longest streak</p>
+  <div class="big r" style="--i:1"><span data-count="23">23</span><small>days in a row</small></div>
+  <p class="lede r" style="--i:2">From <b>20 October to 11 November</b> you showed up every single day. Weekends count.</p>
+  <p class="note r" style="--i:3">That is a minimum. The data has a gap from 13 to 19 October, so the real streak may be longer.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide c-cobalt" data-name="Hours">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">When you work</p>
+  <h2 class="r" style="--i:1">9 o'clock is your prime time.</h2>
+  <p class="lede r" style="--i:2">The morning is yours. A second wave comes at 21, once the evening starts.</p>
+  <div class="bars r" style="--i:3;height:clamp(150px,28vh,260px)" role="img" aria-label="Prompts per hour of the day, highest at 9">
+    <div class="bar" style="--h:6%;--n:0"><i></i><span>0</span></div>
+    <div class="bar" style="--h:3%;--n:1"><i></i><span></span></div>
+    <div class="bar" style="--h:1%;--n:2"><i></i><span></span></div>
+    <div class="bar" style="--h:1%;--n:3"><i></i><span>3</span></div>
+    <div class="bar" style="--h:1%;--n:4"><i></i><span></span></div>
+    <div class="bar" style="--h:2%;--n:5"><i></i><span></span></div>
+    <div class="bar" style="--h:8%;--n:6"><i></i><span>6</span></div>
+    <div class="bar" style="--h:24%;--n:7"><i></i><span></span></div>
+    <div class="bar" style="--h:72%;--n:8"><i></i><span></span></div>
+    <div class="bar top" style="--h:100%;--n:9"><i></i><span>9</span></div>
+    <div class="bar" style="--h:94%;--n:10"><i></i><span></span></div>
+    <div class="bar" style="--h:81%;--n:11"><i></i><span></span></div>
+    <div class="bar" style="--h:55%;--n:12"><i></i><span>12</span></div>
+    <div class="bar" style="--h:78%;--n:13"><i></i><span></span></div>
+    <div class="bar" style="--h:88%;--n:14"><i></i><span></span></div>
+    <div class="bar" style="--h:84%;--n:15"><i></i><span>15</span></div>
+    <div class="bar" style="--h:70%;--n:16"><i></i><span></span></div>
+    <div class="bar" style="--h:38%;--n:17"><i></i><span></span></div>
+    <div class="bar" style="--h:22%;--n:18"><i></i><span>18</span></div>
+    <div class="bar" style="--h:30%;--n:19"><i></i><span></span></div>
+    <div class="bar" style="--h:41%;--n:20"><i></i><span></span></div>
+    <div class="bar" style="--h:46%;--n:21"><i></i><span>21</span></div>
+    <div class="bar" style="--h:32%;--n:22"><i></i><span></span></div>
+    <div class="bar" style="--h:15%;--n:23"><i></i><span></span></div>
+  </div>
+  <p class="note r" style="--i:4">Between midnight and 2 you wrote 84 prompts. Someone does not always sleep.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide c-sun" data-name="Weekdays">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">The week according to you</p>
+  <h2 class="r" style="--i:1">Wednesday is your day.</h2>
+  <p class="lede r" style="--i:2">1,610 prompts on Wednesdays, four and a half times as many as on Sundays.</p>
+  <div class="bars r" style="--i:3" role="img" aria-label="Prompts per weekday: Mon 1520, Tue 1388, Wed 1610, Thu 1402, Fri 1104, Sat 402, Sun 356">
+    <div class="bar" style="--h:94%;--n:0"><em>1,520</em><i></i><span>Mon</span></div>
+    <div class="bar" style="--h:86%;--n:1"><em>1,388</em><i></i><span>Tue</span></div>
+    <div class="bar top" style="--h:100%;--n:2"><em>1,610</em><i></i><span>Wed</span></div>
+    <div class="bar" style="--h:87%;--n:3"><em>1,402</em><i></i><span>Thu</span></div>
+    <div class="bar" style="--h:69%;--n:4"><em>1,104</em><i></i><span>Fri</span></div>
+    <div class="bar" style="--h:25%;--n:5"><em>402</em><i></i><span>Sat</span></div>
+    <div class="bar" style="--h:22%;--n:6"><em>356</em><i></i><span>Sun</span></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide c-violet" data-name="Projects">
+  <div class="blob a"></div><div class="blob b"></div>
+  <p class="eyebrow r" style="--i:0">Your top projects</p>
+  <h2 class="r" style="--i:1">One project ate everything.</h2>
+  <div class="hbars r" style="--i:2">
+    <div class="hb" style="--n:0"><span class="nm">web-app</span><span class="tr"><i style="--w:100%"></i></span><span class="v">2,140</span></div>
+    <div class="hb" style="--n:1"><span class="nm">api</span><span class="tr"><i style="--w:32.2%"></i></span><span class="v">690</span></div>
+    <div class="hb" style="--n:2"><span class="nm">mobile</span><span class="tr"><i style="--w:23.9%"></i></span><span class="v">512</span></div>
+    <div class="hb" style="--n:3"><span class="nm">docs-site</span><span class="tr"><i style="--w:18.1%"></i></span><span class="v">388</span></div>
+    <div class="hb" style="--n:4"><span class="nm">infra</span><span class="tr"><i style="--w:10%"></i></span><span class="v">215</span></div>
+  </div>
+  <p class="note r" style="--i:3">Prompts per project folder, from Claude Code's history file (January to early November).</p>
+</section>
+
+<!-- 10 -->
+<section class="slide c-coral" data-name="Models">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">Your models</p>
+  <div class="big r" style="--i:1"><span data-count="11">11</span><small>models tried</small></div>
+  <p class="lede r" style="--i:2">From Sonnet 4.5 in January to Opus 5.5 and Fable 5.2 now. You switched with every release.</p>
+  <ol class="rank r" style="--i:3">
+    <li>Opus 5.5 <span>31 M tokens</span></li>
+    <li>Opus 5 <span>26 M tokens</span></li>
+    <li>Sonnet 5 <span>19 M tokens</span></li>
+  </ol>
+  <p class="note r" style="--i:4">Output tokens up to 12 October. Since 20 October, Sonnet 5.5 wrote two of every three replies.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide c-ink" data-name="Tools">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">What Claude did with its hands</p>
+  <h2 class="r" style="--i:1">The terminal is home.</h2>
+  <div class="hbars r" style="--i:2">
+    <div class="hb" style="--n:0"><span class="nm">Bash</span><span class="tr"><i style="--w:100%"></i></span><span class="v">18,240</span></div>
+    <div class="hb" style="--n:1"><span class="nm">Read</span><span class="tr"><i style="--w:22.5%"></i></span><span class="v">4,105</span></div>
+    <div class="hb" style="--n:2"><span class="nm">Edit</span><span class="tr"><i style="--w:16.2%"></i></span><span class="v">2,960</span></div>
+    <div class="hb" style="--n:3"><span class="nm">Grep</span><span class="tr"><i style="--w:10.3%"></i></span><span class="v">1,870</span></div>
+    <div class="hb" style="--n:4"><span class="nm">Write</span><span class="tr"><i style="--w:6.1%"></i></span><span class="v">1,120</span></div>
+  </div>
+  <p class="note r" style="--i:3">Tool calls since 20 October. Most-run commands: git, cd, grep, cat, gh.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide c-mint" data-name="Shipped">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">What actually shipped</p>
+  <div class="big r" style="--i:1"><span data-count="212">212</span><small>pull requests</small></div>
+  <div class="row r" style="--i:2"><span class="chip"><b>486</b> commits</span><span class="chip"><b>701</b> pushes</span><span class="chip"><b>64</b> agents sent on a task</span></div>
+  <p class="lede r" style="--i:3">That is about four pull requests a day since 20 October. You wrote <b>merge</b> 231 times, and it shows.</p>
+  <p class="note r" style="--i:4">Counted from the transcripts, 20 October to 9 December.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide c-pink" data-name="Languages">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">The files Claude edited</p>
+  <h2 class="r" style="--i:1">You are a TypeScript person.</h2>
+  <ol class="rank r" style="--i:2">
+    <li>.ts <span>840 files</span></li>
+    <li>.md <span>302</span></li>
+    <li>.py <span>96</span></li>
+    <li>.svelte <span>88</span></li>
+  </ol>
+  <p class="note r" style="--i:3">Files written or edited since 20 October. Docs came second, which is a good sign.</p>
+</section>
+
+<!-- 14 -->
+<section class="slide c-cobalt" data-name="Words">
+  <div class="blob a"></div><div class="blob b"></div>
+  <p class="eyebrow r" style="--i:0">Your favourite words to Claude</p>
+  <h2 class="r" style="--i:1">&ldquo;Merge&rdquo; won.</h2>
+  <ol class="rank r" style="--i:2">
+    <li>merge <span>231 times</span></li>
+    <li>maybe <span>140 times</span></li>
+    <li>okay <span>118 times</span></li>
+    <li>push <span>77 times</span></li>
+  </ol>
+  <p class="note r" style="--i:3">Prompts since 20 October. You typed about 310,000 characters in all, a thick paperback.</p>
+</section>
+
+<!-- 15 -->
+<section class="slide c-violet" data-name="Personality">
+  <div class="blob a"></div><div class="blob b"></div>
+  <p class="eyebrow r" style="--i:0">Your Claude personality</p>
+  <div class="persona r" style="--i:1">The Conductor</div>
+  <p class="lede r" style="--i:2">You do not play every instrument yourself. You lead the orchestra, hand work to agents and check it before it goes out.</p>
+  <div class="traits r" style="--i:3">
+    <div class="trait"><b>940</b>reports back from subagents</div>
+    <div class="trait"><b>64</b>agents sent on a task</div>
+    <div class="trait"><b>38</b>code reviews run</div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide c-sun" data-name="Summary">
+  <div class="blob a"></div>
+  <p class="eyebrow r" style="--i:0">Claude Code Wrapped 2026</p>
+  <h2 class="r" style="--i:1">Thanks for the year.</h2>
+  <div class="grid r" style="--i:2">
+    <div class="tile"><b>1,312</b><span>sessions</span></div>
+    <div class="tile"><b>171</b><span>active days</span></div>
+    <div class="tile"><b>184 M</b><span>output tokens</span></div>
+    <div class="tile"><b>148 k</b><span>tool calls</span></div>
+    <div class="tile"><b>212</b><span>pull requests</span></div>
+    <div class="tile"><b>23</b><span>day streak</span></div>
+  </div>
+  <p class="lede r" style="--i:3">The Conductor, the Wednesday person, the merger. See you in 2027.</p>
+  <p class="note r" style="--i:4">Numbers from Claude Code's local stats (8 January to 12 October) and session transcripts (20 October to 9 December). 13 to 19 October is missing, so the real totals are a little higher.</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var dots=document.getElementById('dots');
+  var prog=document.getElementById('progress');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.setAttribute('aria-label','Go to '+(s.dataset.name||('slide '+(i+1))));
+    b.addEventListener('click',function(){s.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+    dots.appendChild(b);
+  });
+  var btns=[].slice.call(dots.children);
+
+  function count(el){
+    var end=+el.dataset.count; if(!end||reduce)return;
+    var t0=null,dur=1500;
+    function step(t){
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,4);
+      el.textContent=Math.round(end*e).toLocaleString(document.documentElement.lang||undefined);
+      if(p<1)requestAnimationFrame(step);
+    }
+    el.textContent='0';
+    requestAnimationFrame(step);
+  }
+
+  var seen=new Set();
+  function reveal(s,i){
+    if(seen.has(s))return; seen.add(s);
+    s.classList.add('in');
+    [].forEach.call(s.querySelectorAll('[data-count]'),count);
+  }
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting&&e.intersectionRatio>=.55){
+        var i=slides.indexOf(e.target);
+        reveal(e.target,i);
+        btns.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
+      }
+    });
+  },{root:deck,threshold:[.55]});
+  slides.forEach(function(s){io.observe(s)});
+  btns[0].setAttribute('aria-current','true');
+  seen.add(slides[0]);
+
+  deck.addEventListener('scroll',function(){
+    var m=deck.scrollHeight-deck.clientHeight;
+    prog.style.transform='scaleX('+(m>0?deck.scrollTop/m:0)+')';
+  },{passive:true});
+
+  window.addEventListener('keydown',function(e){
+    var cur=btns.findIndex(function(b){return b.getAttribute('aria-current')==='true'});
+    var n=cur;
+    if(['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key)>-1)n=Math.min(slides.length-1,cur+1);
+    else if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1)n=Math.max(0,cur-1);
+    else return;
+    e.preventDefault();
+    slides[n].scrollIntoView({behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

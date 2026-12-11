@@ -10,7 +10,7 @@
 		{
 			"name": "agent-kit",
 			"source": "./",
-			"description": "Lane choice, implementation agents, checks and git guardrails for Agentic Studio issues."
+			"description": "Lane choice, implementation agents, checks and git guardrails for Agentic Studio issues, and a Claude Code year recap."
 		}
 	]
 }
