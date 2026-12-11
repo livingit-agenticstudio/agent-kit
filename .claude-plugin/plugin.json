@@ -1,11 +1,11 @@
 {
 	"name": "agent-kit",
-	"version": "1.1.0",
-	"description": "Works Agentic Studio issues with Claude Code: picks a lane with model and effort, implements test-first, checks before done and blocks destructive git commands.",
+	"version": "1.2.0",
+	"description": "Works Agentic Studio issues with Claude Code: picks a lane with model and effort, implements test-first, checks before done, blocks destructive git commands and builds a Claude Code year recap.",
 	"author": {
 		"name": "Livingit"
 	},
 	"homepage": "https://github.com/livingit-agenticstudio/agent-kit",
 	"repository": "https://github.com/livingit-agenticstudio/agent-kit",
-	"keywords": ["agentic-studio", "issues", "tdd", "git", "guardrails"]
+	"keywords": ["agentic-studio", "issues", "tdd", "git", "guardrails", "wrapped"]
 }
